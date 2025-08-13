@@ -1,0 +1,225 @@
+/* Global Styles */
+.home-container {
+  min-height: 100vh;
+  background: var(--background-gradient);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+/* Custom Properties for Theme Colors */
+:root {
+  /* Dark Theme Colors */
+  --primary-dark: #845EC2;
+  --secondary-dark: #FF6F91;
+  --background-dark: #1A1B1E;
+  --surface-dark: #2D2D34;
+  --text-primary-dark: #E3E3E3;
+  --text-secondary-dark: #B2B2B2;
+
+  /* Light Theme Colors */
+  --primary-light: #4B4453;
+  --secondary-light: #00C9A7;
+  --background-light: #F8F9FA;
+  --surface-light: #FFFFFF;
+  --text-primary-light: #2D2D34;
+  --text-secondary-light: #666666;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 5px rgba(132, 94, 194, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(132, 94, 194, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(132, 94, 194, 0.2);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-dark);
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary-dark);
+}
+
+/* Navigation Elements */
+.nav-item {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary-dark);
+  transition: width 0.3s ease;
+}
+
+.nav-item:hover::after {
+  width: 100%;
+}
+
+/* Card Styles */
+.custom-card {
+  background: var(--surface-dark);
+  border-radius: 16px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.custom-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Button Styles */
+.gradient-button {
+  background: linear-gradient(45deg, var(--primary-dark), var(--secondary-dark));
+  border: none;
+  border-radius: 25px;
+  color: white;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.gradient-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.gradient-button:hover::before {
+  left: 100%;
+}
+
+/* Loading Animation */
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(132, 94, 194, 0.1);
+  border-radius: 50%;
+  border-top-color: var(--primary-dark);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Hover Effects */
+.hover-lift {
+  transition: transform 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+.hover-glow {
+  transition: box-shadow 0.3s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 20px rgba(132, 94, 194, 0.3);
+}
+
+/* Text Effects */
+.gradient-text {
+  background: linear-gradient(45deg, var(--primary-dark), var(--secondary-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .custom-card {
+    padding: 15px;
+  }
+
+  .gradient-button {
+    padding: 10px 20px;
+  }
+}
+
+/* Theme Transition */
+.theme-transition {
+  transition: background-color 0.3s ease,
+              color 0.3s ease,
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+/* Content Layout */
+.content-wrapper {
+  padding: 20px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Active States */
+.active-nav-item {
+  background: rgba(132, 94, 194, 0.1);
+  border-left: 3px solid var(--primary-dark);
+}
+
+/* Focus States */
+.focus-outline:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--primary-dark);
+} 
